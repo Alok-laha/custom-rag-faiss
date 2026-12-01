@@ -1,0 +1,9 @@
+documents/
+
+__pycache__/
+
+.venv/
+
+documents.npy
+
+vectors.index
