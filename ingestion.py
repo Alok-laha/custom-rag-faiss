@@ -7,6 +7,7 @@ import numpy as np
 import faiss
 
 from pypdf import PdfReader
+from chunking.strategies import chunk_text, recursive_chunking, sentence_chunking, semantic_chunking, parent_child_chunking
 
 REGION = "ap-south-1"
 
@@ -34,22 +35,6 @@ def extract_text(pdf_path):
 
     return pages
 
-
-def chunk_text(text, chunk_size=1000, overlap=150):
-    chunks = []
-
-    start = 0
-
-    while start < len(text):
-        end = start + chunk_size
-
-        chunks.append(text[start:end])
-
-        start += chunk_size - overlap
-
-    return chunks
-
-
 def generate_embedding(text):
     response = bedrock.invoke_model(
         modelId=EMBEDDING_MODEL,
@@ -73,7 +58,7 @@ def ingest_document(pdf_path):
     documents = []
 
     for page in pages:
-        chunks = chunk_text(page["text"])
+        chunks = sentence_chunking(page["text"])
 
         for chunk in chunks:
             documents.append({
@@ -113,5 +98,5 @@ def ingest_document(pdf_path):
 
 if __name__ == "__main__":
     ingest_document(
-        "documents/retainer.pdf"
+        "documents/appointment.pdf"
     )

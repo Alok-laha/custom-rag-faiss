@@ -58,6 +58,7 @@ python retrieval.py
 
 # 3. Test complete RAG
 export BEDROCK_CHAT_MODEL_ID="your-enabled-model-id"
+global.amazon.nova-2-lite-v1:0
 python generation.py
 ```
 

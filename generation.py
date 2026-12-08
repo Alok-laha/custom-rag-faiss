@@ -19,7 +19,7 @@ def ask_question(question):
 
     documents = retrieve_documents(
         question,
-        top_k=3
+        top_k=5
     )
 
     context = "\n\n".join([
@@ -63,7 +63,7 @@ def ask_question(question):
         "sources": [
             {
                 "page": doc["page"],
-                "score": doc["score"]
+                "score": doc["faiss_score"]
             }
             for doc in documents
         ]
@@ -73,7 +73,7 @@ def ask_question(question):
 if __name__ == "__main__":
 
     result = ask_question(
-        "For how many months was the retainership agreement made?"
+        "How much alok was earning?"
     )
 
     print(result["answer"])
